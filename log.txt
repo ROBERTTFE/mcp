@@ -1,0 +1,584 @@
+Script started on 2026-01-27 12:04:33+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ date
+[?2004lTue Jan 27 12:05:31 PM UTC 2026
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ whoami
+[?2004luser
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ hostnamectl
+[?2004l[0;94m Static hostname:[0m ubuntuserver2404
+[0;94m       Icon name:[0m computer-vm
+[0;94m         Chassis:[0m vm 🖴
+[0;94m      Machine ID:[0m b9e648dcbae24493a81d7f3eb51e68c9
+[0;94m         Boot ID:[0m 4b9eef734a7a418c91283dfa5e6440c0
+[0;94m  Virtualization:[0m oracle
+[0;94mOperating System:[0m ]8;;https://www.ubuntu.com/Ubuntu 24.04.3 LTS]8;;              
+[0;94m          Kernel:[0m Linux 6.8.0-90-generic
+[0;94m    Architecture:[0m x86-64
+[0;94m Hardware Vendor:[0m innotek GmbH
+[0;94m  Hardware Model:[0m VirtualBox
+[0;94mFirmware Version:[0m VirtualBox
+[0;94m   Firmware Date:[0m Fri 2006-12-01
+[0;94m    Firmware Age:[0m [0;1;38;5;185m19y 1month 3w 6d                [0m
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo docker ps --format ""t"a"b"l"e" "{"{"."N"a"m"e"s"}"}"\"t"{"{"."I"m"a"g"e"}"}"\"t"{"{"."S"t"a"t"u"s"}"}"\"t"{"{"."P"o"r"t"s"}"}"[C
+[?2004l[sudo] password for user: 
+NAMES                           IMAGE                STATUS                 PORTS
+registry                        registry:3           Up 3 hours             0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+odoo-dev-PPF-UF1884-copia       odoo:18.0            Up 3 hours (healthy)   0.0.0.0:8069->8069/tcp, [::]:8069->8069/tcp, 8071-8072/tcp
+postgres-dev-PPF-UF1884-copia   postgres:16-alpine   Up 3 hours (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo docker compose ls 2>/dev/null || true[K]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo docker compose ls 2>/dev/null || true[K]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo docker compose ls 2>/dev/null || true[K]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo docker compose ls 2>/dev/null || true[K]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo docker compose ls 2>/dev/null || true
+[?2004lNAME                      STATUS              CONFIG FILES
+odoo18-ppf-uf1884-copia   running(2)          /home/user/odoo18-PPF-UF1884-copia/docker-compose.yml
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mlscpu[27mlscpu
+[?2004lArchitecture:             x86_64
+  CPU op-mode(s):         32-bit, 64-bit
+  Address sizes:          39 bits physical, 48 bits virtual
+  Byte Order:             Little Endian
+CPU(s):                   4
+  On-line CPU(s) list:    0-3
+Vendor ID:                GenuineIntel
+  Model name:             11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+    CPU family:           6
+    Model:                140
+    Thread(s) per core:   1
+    Core(s) per socket:   4
+    Socket(s):            1
+    Stepping:             1
+    BogoMIPS:             4838.41
+    Flags:                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse s
+                          se2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_f
+                          req pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt xsave avx f16c rdrand hypervi
+                          sor lahf_lm abm 3dnowprefetch ibrs_enhanced fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflush
+                          opt sha_ni arat md_clear flush_l1d arch_capabilities
+Virtualization features:  
+  Hypervisor vendor:      KVM
+  Virtualization type:    full
+Caches (sum of all):      
+  L1d:                    192 KiB (4 instances)
+  L1i:                    128 KiB (4 instances)
+  L2:                     5 MiB (4 instances)
+  L3:                     32 MiB (4 instances)
+NUMA:                     
+  NUMA node(s):           1
+  NUMA node0 CPU(s):      0-3
+Vulnerabilities:          
+  Gather data sampling:   Unknown: Dependent on hypervisor status
+  Itlb multihit:          Not affected
+  L1tf:                   Not affected
+  Mds:                    Not affected
+  Meltdown:               Not affected
+  Mmio stale data:        Not affected
+  Reg file data sampling: Not affected
+  Retbleed:               Mitigation; Enhanced IBRS
+  Spec rstack overflow:   Not affected
+  Spec store bypass:      Vulnerable
+  Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+  Spectre v2:             Mitigation; Enhanced / Automatic IBRS; RSB filling; PBRSB-eIBRS SW sequence; BHI SW loop, KVM 
+                          SW loop
+  Srbds:                  Not affected
+  Tsx async abort:        Not affected
+  Vmscape:                Not affected
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ uptime
+[?2004l 12:28:30 up  2:50,  2 users,  load average: 0.03, 0.06, 0.07
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mtop -b -n 1 | head -n 20[27mtop -b -n 1 | head -n 20
+[?2004ltop - 12:29:01 up  2:50,  2 users,  load average: 0.02, 0.05, 0.07
+Tasks: 166 total,   1 running, 165 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  10475.3 total,   8769.3 free,    791.7 used,   1223.5 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   9683.6 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  29338 user      20   0   13204   6400   4224 R   8.3   0.1   0:00.01 top
+      1 root      20   0   22288  12992   9280 S   0.0   0.1   0:01.28 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.03 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tas+
+     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tas+
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mfree -h[27mfree -h
+[?2004l               total        used        free      shared  buff/cache   available
+Mem:            10Gi       795Mi       8.6Gi        41Mi       1.2Gi       9.5Gi
+Swap:             0B          0B          0B
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mvmstat 1 5[27mvmstat 1 5
+[?2004lprocs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0      0 8974840  77304 1175884    0    0    97    49  402    0  0  0 99  0  0  0
+ 0  0      0 8974840  77312 1175916    0    0     0   100  530  255  0  0 100  0  0  0
+ 0  0      0 8974840  77312 1175968    0    0     0     0  533  203  0  1 99  0  0  0
+ 1  0      0 8974840  77312 1175972    0    0     0     0  413  297  0  0 100  0  0  0
+ 0  0      0 8974840  77312 1175972    0    0     0    16  317  150  0  0 100  0  0  0
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mlsblk -f[27mlsblk -f
+[?2004lNAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                           
+├─sda1                                                                        
+└─sda2 ext4   1.0         5c5f18b3-6177-496f-aa3c-c3210ea67708  187.8G     5% /
+sr0                                                                           
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mdf -hT[27mdf -hT
+[?2004lFilesystem     Type   Size  Used Avail Use% Mounted on
+tmpfs          tmpfs  1.1G  1.4M  1.1G   1% /run
+/dev/sda2      ext4   210G   12G  188G   6% /
+tmpfs          tmpfs  5.2G     0  5.2G   0% /dev/shm
+tmpfs          tmpfs  5.0M     0  5.0M   0% /run/lock
+tmpfs          tmpfs  1.1G   12K  1.1G   1% /run/user/1000
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mdu -xh /var/lib/docker 2>/dev/null | head[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdu -xh /var/lib/docker 2>/dev/null | head
+[?2004l4.0K	/var/lib/docker
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mip a[27mip a
+[?2004l1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:aa:19:13 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.106/24 metric 100 brd 192.168.1.255 scope global dynamic enp0s3
+       valid_lft 32724sec preferred_lft 32724sec
+    inet6 fe80::a00:27ff:feaa:1913/64 scope link 
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether ea:32:06:1c:e9:52 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::e832:6ff:fe1c:e952/64 scope link 
+       valid_lft forever preferred_lft forever
+4: br-e105db7f3cb7: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
+    link/ether 56:0b:5b:54:17:4a brd ff:ff:ff:ff:ff:ff
+    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-e105db7f3cb7
+       valid_lft forever preferred_lft forever
+    inet6 fe80::540b:5bff:fe54:174a/64 scope link 
+       valid_lft forever preferred_lft forever
+5: veth32682c2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP group default 
+    link/ether a2:4d:ab:34:65:62 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::a04d:abff:fe34:6562/64 scope link 
+       valid_lft forever preferred_lft forever
+6: vetha6e351d@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-e105db7f3cb7 state UP group default 
+    link/ether 62:d2:83:21:79:94 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+    inet6 fe80::60d2:83ff:fe21:7994/64 scope link 
+       valid_lft forever preferred_lft forever
+7: veth7df4006@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-e105db7f3cb7 state UP group default 
+    link/ether ee:02:38:29:98:c5 brd ff:ff:ff:ff:ff:ff link-netnsid 2
+    inet6 fe80::ec02:38ff:fe29:98c5/64 scope link 
+       valid_lft forever preferred_lft forever
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ ip r
+[?2004ldefault via 192.168.1.1 dev enp0s3 proto dhcp src 192.168.1.106 metric 100 
+80.58.61.250 via 192.168.1.1 dev enp0s3 proto dhcp src 192.168.1.106 metric 100 
+80.58.61.254 via 192.168.1.1 dev enp0s3 proto dhcp src 192.168.1.106 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.18.0.0/16 dev br-e105db7f3cb7 proto kernel scope link src 172.18.0.1 
+192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.106 metric 100 
+192.168.1.1 dev enp0s3 proto dhcp scope link src 192.168.1.106 metric 100 
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mss -tulpn | head -n 30[27mss -tulpn | head -n 30
+[?2004lNetid State  Recv-Q Send-Q        Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0                127.0.0.54:53        0.0.0.0:*          
+udp   UNCONN 0      0             127.0.0.53%lo:53        0.0.0.0:*          
+udp   UNCONN 0      0      192.168.1.106%enp0s3:68        0.0.0.0:*          
+tcp   LISTEN 0      4096                0.0.0.0:22        0.0.0.0:*          
+tcp   LISTEN 0      4096             127.0.0.54:53        0.0.0.0:*          
+tcp   LISTEN 0      4096                0.0.0.0:5000      0.0.0.0:*          
+tcp   LISTEN 0      4096          127.0.0.53%lo:53        0.0.0.0:*          
+tcp   LISTEN 0      4096                0.0.0.0:5432      0.0.0.0:*          
+tcp   LISTEN 0      4096                0.0.0.0:8069      0.0.0.0:*          
+tcp   LISTEN 0      4096                   [::]:22           [::]:*          
+tcp   LISTEN 0      4096                   [::]:5000         [::]:*          
+tcp   LISTEN 0      4096                   [::]:5432         [::]:*          
+tcp   LISTEN 0      4096                   [::]:8069         [::]:*          
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mping -c 4 8.8.8.8[27mping -c 4 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=28.3 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=117 time=28.3 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=117 time=27.8 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=117 time=28.5 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3393ms
+rtt min/avg/max/mdev = 27.779/28.231/28.523/0.275 ms
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mnproc[27mnproc
+[?2004l4
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mcat /proc/meminfo | head -n 20[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat /proc/meminfo | head -n 20
+[?2004lMemTotal:       10726676 kB
+MemFree:         8984184 kB
+MemAvailable:    9923240 kB
+Buffers:           77688 kB
+Cached:          1105576 kB
+SwapCached:            0 kB
+Active:           853064 kB
+Inactive:         617408 kB
+Active(anon):     338832 kB
+Inactive(anon):        0 kB
+Active(file):     514232 kB
+Inactive(file):   617408 kB
+Unevictable:       27316 kB
+Mlocked:           27316 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:                64 kB
+Writeback:             0 kB
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mcat /proc/swaps[27mcat /proc/swaps
+[?2004lFilename				Type		Size		Used		Priority
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msysctl vm.swappiness vm.vfs_cache_pressure fs.file-max 2>/dev/null[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csysctl vm.swappiness vm.vfs_cache_pressure fs.file-max 2>/dev/null
+[?2004lvm.swappiness = 60
+vm.vfs_cache_pressure = 100
+fs.file-max = 9223372036854775807
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mulimit -n[27mulimit -n
+[?2004l1024
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mswapon --show[27mswapon --show
+[?2004l[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msysctl vm.swappiness[27msysctl vm.swappiness
+[?2004lvm.swappiness = 60
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msudo sysctl -w vm.swappiness=10[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo sysctl -w vm.swappiness=10
+[?2004lvm.swappiness = 10
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mdf -h[27mdf -h[K[K[K[K[K[7mecho "vm.swappiness=10" | sudo tee /etc/sysctl.d/99-erp.conf[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cecho "vm.swappiness=10" | sudo tee /etc/sysctl.d/99-erp.conf
+[?2004lvm.swappiness=10
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msudo sysctl --system | tail -n 20[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo sysctl --system | tail -n 20
+[?2004l* Applying /etc/sysctl.d/99-sysctl.conf ...
+* Applying /etc/sysctl.conf ...
+kernel.apparmor_restrict_unprivileged_userns = 1
+net.core.default_qdisc = fq_codel
+kernel.printk = 4 4 1 7
+net.ipv6.conf.all.use_tempaddr = 2
+net.ipv6.conf.default.use_tempaddr = 2
+kernel.kptr_restrict = 1
+kernel.sysrq = 176
+vm.max_map_count = 1048576
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.all.rp_filter = 2
+kernel.yama.ptrace_scope = 1
+vm.mmap_min_addr = 65536
+kernel.pid_max = 4194304
+vm.swappiness = 10
+fs.protected_fifos = 1
+fs.protected_hardlinks = 1
+fs.protected_regular = 2
+fs.protected_symlinks = 1
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mdf -h[27mdf -h
+[?2004lFilesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  1.4M  1.1G   1% /run
+/dev/sda2       210G   12G  188G   6% /
+tmpfs           5.2G     0  5.2G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           1.1G   12K  1.1G   1% /run/user/1000
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msudo journalctl --disk-usage[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo journalctl --disk-usage
+[?2004lArchived and active journals take up 180.5M in the file system.
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo [7mdocker system df[27mdocker system df
+[?2004lTYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          5         3         7.017GB   3.583GB (51%)
+Containers      3         3         49.15kB   0B (0%)
+Local Volumes   4         4         292.6MB   0B (0%)
+Build Cache     0         0         0B        0B
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo [7mdocker image prune -f[27mdocker image prune -f
+[?2004lDeleted Images:
+untagged: sha256:23e88eb049fd5d54894d70100df61d38a49ed97909263f79d4ff4c30a5d5fca2
+deleted: sha256:23e88eb049fd5d54894d70100df61d38a49ed97909263f79d4ff4c30a5d5fca2
+deleted: sha256:6dfa5b099f5fa9290aa16eb857abee8176e4d150156916745fed867335fa93fa
+deleted: sha256:4e66820d50ec48920ec0c207958fd091991d9fb69c6f49430ab69081dd19ffc2
+
+Total reclaimed space: 110.6MB
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mfree -h[27mfree -h
+[?2004l               total        used        free      shared  buff/cache   available
+Mem:            10Gi       808Mi       8.5Gi        41Mi       1.2Gi       9.4Gi
+Swap:             0B          0B          0B
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mswapon --show[27mswapon --show
+[?2004l[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mcat /proc/swaps[27mcat /proc/swaps
+[?2004lFilename				Type		Size		Used		Priority
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msudo fallocate -l 2G /swapfile[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo fallocate -l 2G /swapfile
+[?2004l[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msudo chmod 600 /swapfile[27msudo chmod 600 /swapfile
+[?2004l[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msudo mkswap /swapfile[27msudo mkswap /swapfile
+[?2004lSetting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+no label, UUID=f207f043-f6c0-42d2-93a6-5019fb4d412c
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7msudo swapon /swapfile[27msudo swapon /swapfile
+[?2004l[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mswapon --show[27mswapon --show
+[?2004lNAME      TYPE SIZE USED PRIO
+/swapfile file   2G   0B   -2
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mecho '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cecho '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+[?2004l/swapfile none swap sw 0 0
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mlsblk -f[27mlsblk -f
+[?2004lNAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                           
+├─sda1                                                                        
+└─sda2 ext4   1.0         5c5f18b3-6177-496f-aa3c-c3210ea67708  186.2G     6% /
+sr0                                                                           
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mdf -hT[27mdf -hT
+[?2004lFilesystem     Type   Size  Used Avail Use% Mounted on
+tmpfs          tmpfs  1.1G  1.4M  1.1G   1% /run
+/dev/sda2      ext4   210G   13G  187G   7% /
+tmpfs          tmpfs  5.2G     0  5.2G   0% /dev/shm
+tmpfs          tmpfs  5.0M     0  5.0M   0% /run/lock
+tmpfs          tmpfs  1.1G   12K  1.1G   1% /run/user/1000
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mmount | column -t | head -n 30[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmount | column -t | head -n 30
+[?2004lsysfs        on  /sys                                                                                               type  sysfs        (rw,nosuid,nodev,noexec,relatime)
+proc         on  /proc                                                                                              type  proc         (rw,nosuid,nodev,noexec,relatime)
+udev         on  /dev                                                                                               type  devtmpfs     (rw,nosuid,relatime,size=5322436k,nr_inodes=1330609,mode=755,inode64)
+devpts       on  /dev/pts                                                                                           type  devpts       (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs        on  /run                                                                                               type  tmpfs        (rw,nosuid,nodev,noexec,relatime,size=1072668k,mode=755,inode64)
+/dev/sda2    on  /                                                                                                  type  ext4         (rw,relatime)
+securityfs   on  /sys/kernel/security                                                                               type  securityfs   (rw,nosuid,nodev,noexec,relatime)
+tmpfs        on  /dev/shm                                                                                           type  tmpfs        (rw,nosuid,nodev,inode64)
+tmpfs        on  /run/lock                                                                                          type  tmpfs        (rw,nosuid,nodev,noexec,relatime,size=5120k,inode64)
+cgroup2      on  /sys/fs/cgroup                                                                                     type  cgroup2      (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
+pstore       on  /sys/fs/pstore                                                                                     type  pstore       (rw,nosuid,nodev,noexec,relatime)
+bpf          on  /sys/fs/bpf                                                                                        type  bpf          (rw,nosuid,nodev,noexec,relatime,mode=700)
+systemd-1    on  /proc/sys/fs/binfmt_misc                                                                           type  autofs       (rw,relatime,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=2587)
+mqueue       on  /dev/mqueue                                                                                        type  mqueue       (rw,nosuid,nodev,noexec,relatime)
+hugetlbfs    on  /dev/hugepages                                                                                     type  hugetlbfs    (rw,nosuid,nodev,relatime,pagesize=2M)
+tracefs      on  /sys/kernel/tracing                                                                                type  tracefs      (rw,nosuid,nodev,noexec,relatime)
+debugfs      on  /sys/kernel/debug                                                                                  type  debugfs      (rw,nosuid,nodev,noexec,relatime)
+fusectl      on  /sys/fs/fuse/connections                                                                           type  fusectl      (rw,nosuid,nodev,noexec,relatime)
+configfs     on  /sys/kernel/config                                                                                 type  configfs     (rw,nosuid,nodev,noexec,relatime)
+binfmt_misc  on  /proc/sys/fs/binfmt_misc                                                                           type  binfmt_misc  (rw,nosuid,nodev,noexec,relatime)
+overlay      on  /var/lib/docker/rootfs/overlayfs/38176af8c31b5d481ff2b51d43e942a9408a1ab96dd8393c6d0122e80addd093  type  overlay      (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/57/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/56/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/55/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/54/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/53/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/52/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/58/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/58/work,nouserxattr)
+overlay      on  /var/lib/docker/rootfs/overlayfs/73a5ed96de79a2b00ab6f9724195d7ad4b8d11dff9979112992e806e65935eda  type  overlay      (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/48/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/34/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/33/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/32/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/31/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/30/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/29/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/28/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/27/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/26/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/25/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/24/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/49/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/49/work,nouserxattr)
+overlay      on  /var/lib/docker/rootfs/overlayfs/e92f1a834486646f51cf8f76e91831cd332b3d8c71673b8c4abc1ee6964c5266  type  overlay      (rw,relatime,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/50/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/47/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/46/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/45/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/44/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/43/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/42/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/41/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/40/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/39/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/51/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/51/work,nouserxattr)
+nsfs         on  /run/docker/netns/17423f14beb9                                                                     type  nsfs         (rw)
+nsfs         on  /run/docker/netns/356cea22cffa                                                                     type  nsfs         (rw)
+nsfs         on  /run/docker/netns/f6ea62da9295                                                                     type  nsfs         (rw)
+tmpfs        on  /run/user/1000                                                                                     type  tmpfs        (rw,nosuid,nodev,relatime,size=1072664k,nr_inodes=268166,mode=700,uid=1000,gid=1000,inode64)
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mps aux --sort=-%cpu | head -n 15[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cps aux --sort=-%cpu | head -n 15
+[?2004lUSER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+dhcpcd      1191  0.9  1.6 381880 177368 ?       Ssl  09:38   1:51 python3 /usr/bin/odoo --db_host db-dev --db_port 5432 --db_user odoo --db_password 1234
+root        1118  0.6  0.0 1233584 10548 ?       Sl   09:38   1:22 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 38176af8c31b5d481ff2b51d43e942a9408a1ab96dd8393c6d0122e80addd093 -address /run/containerd/containerd.sock
+root        1115  0.6  0.1 1233840 11328 ?       Sl   09:38   1:15 /usr/bin/containerd-shim-runc-v2 -namespace moby -id e92f1a834486646f51cf8f76e91831cd332b3d8c71673b8c4abc1ee6964c5266 -address /run/containerd/containerd.sock
+root         844  0.3  0.8 2720888 90560 ?       Ssl  09:38   0:39 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root         689  0.3  0.4 1942084 52700 ?       Ssl  09:38   0:37 /usr/bin/containerd
+root       12893  0.1  0.0      0     0 ?        I    10:46   0:13 [kworker/0:0-events]
+root        1116  0.1  0.1 1233840 11760 ?       Sl   09:38   0:17 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 73a5ed96de79a2b00ab6f9724195d7ad4b8d11dff9979112992e806e65935eda -address /run/containerd/containerd.sock
+root       31196  0.0  0.0      0     0 ?        I    12:40   0:00 [kworker/0:3-events]
+root        1177  0.0  0.3 1275928 42240 ?       Ssl  09:38   0:07 registry serve /etc/distribution/config.yml
+70         33346  0.0  0.2 179484 29440 ?        Ss   12:53   0:00 postgres: odoo odoo 172.18.0.2(60176) idle
+user        1973  0.0  0.0  15124  6960 ?        S    09:40   0:06 sshd: user@pts/0
+root       27940  0.0  0.0      0     0 ?        I    12:20   0:00 [kworker/1:2-events]
+70         33348  0.0  0.2 179120 27096 ?        Ss   12:53   0:00 postgres: odoo odoo 172.18.0.2(60190) idle
+root         181  0.0  0.0      0     0 ?        I    09:38   0:03 [kworker/3:2-events]
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mps aux --sort=-%mem | head -n 15[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cps aux --sort=-%mem | head -n 15
+[?2004lUSER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+dhcpcd      1191  0.9  1.6 381880 177368 ?       Ssl  09:38   1:51 python3 /usr/bin/odoo --db_host db-dev --db_port 5432 --db_user odoo --db_password 1234
+root         844  0.3  0.8 2720888 90560 ?       Ssl  09:38   0:39 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root         689  0.3  0.4 1942084 52956 ?       Ssl  09:38   0:37 /usr/bin/containerd
+root       18500  0.0  0.4 600320 43004 ?        Ssl  11:22   0:01 /usr/libexec/fwupd/fwupd
+root        1177  0.0  0.3 1275928 42240 ?       Ssl  09:38   0:07 registry serve /etc/distribution/config.yml
+70         33346  0.0  0.2 179484 29440 ?        Ss   12:53   0:00 postgres: odoo odoo 172.18.0.2(60176) idle
+70         33348  0.0  0.2 179120 27096 ?        Ss   12:53   0:00 postgres: odoo odoo 172.18.0.2(60190) idle
+root         383  0.0  0.2 288988 27008 ?        SLsl 09:38   0:01 /sbin/multipathd -d -s
+70          1199  0.0  0.2 174524 25728 ?        Ss   09:38   0:01 postgres
+root         736  0.0  0.2 109640 22776 ?        Ssl  09:38   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root         336  0.0  0.1  66860 17148 ?        S<s  09:38   0:00 /usr/lib/systemd/systemd-journald
+root         662  0.0  0.1 468968 13184 ?        Ssl  09:38   0:00 /usr/libexec/udisks2/udisksd
+root           1  0.0  0.1  22288 12992 ?        Ss   09:38   0:01 /sbin/init splash noprompt noshell automatic-ubiquity
+systemd+     517  0.0  0.1  21588 12928 ?        Ss   09:38   0:00 /usr/lib/systemd/systemd-resolved
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ [7mtop -o %CPU[27mtop -o %CPU
+[?2004l[?1h=[?25l[H[2J(B[mtop - 12:56:54 up  3:18,  2 users,  load average: 0.08, 0.11, 0.06(B[m[39;49m(B[m[39;49m[K
+Tasks:(B[m[39;49m[1m 163 (B[m[39;49mtotal,(B[m[39;49m[1m   1 (B[m[39;49mrunning,(B[m[39;49m[1m 162 (B[m[39;49msleeping,(B[m[39;49m[1m   0 (B[m[39;49mstopped,(B[m[39;49m[1m   0 (B[m[39;49mzombie(B[m[39;49m(B[m[39;49m[K
+%Cpu(s):(B[m[39;49m[1m  0.0 (B[m[39;49mus,(B[m[39;49m[1m  1.6 (B[m[39;49msy,(B[m[39;49m[1m  0.0 (B[m[39;49mni,(B[m[39;49m[1m 98.4 (B[m[39;49mid,(B[m[39;49m[1m  0.0 (B[m[39;49mwa,(B[m[39;49m[1m  0.0 (B[m[39;49mhi,(B[m[39;49m[1m  0.0 (B[m[39;49msi,(B[m[39;49m[1m  0.0 (B[m[39;49mst(B[m[39;49m(B[m (B[m[39;49m(B[m[39;49m[K
+MiB Mem :(B[m[39;49m[1m  10475.3 (B[m[39;49mtotal,(B[m[39;49m[1m   8768.8 (B[m[39;49mfree,(B[m[39;49m[1m    779.5 (B[m[39;49mused,(B[m[39;49m[1m   1238.0 (B[m[39;49mbuff/cache(B[m[39;49m(B[m (B[m[39;49m(B[m    (B[m[39;49m(B[m[39;49m[K
+MiB Swap:(B[m[39;49m[1m   2048.0 (B[m[39;49mtotal,(B[m[39;49m[1m   2048.0 (B[m[39;49mfree,(B[m[39;49m[1m      0.0 (B[m[39;49mused.(B[m[39;49m[1m   9695.8 (B[m[39;49mavail Mem (B[m[39;49m(B[m[39;49m[K
+[K
+[7m    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND                                          (B[m[39;49m[K
+(B[m      1 root      20   0   22288  12992   9280 S   0.0   0.1   0:01.31 systemd                                          (B[m[39;49m[K
+(B[m      2 root      20   0       0      0      0 S   0.0   0.0   0:00.04 kthreadd                                         (B[m[39;49m[K
+(B[m      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                           (B[m[39;49m[K
+(B[m      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_g                                  (B[m[39;49m[K
+(B[m      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_p                                  (B[m[39;49m[K
+(B[m      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_                                  (B[m[39;49m[K
+(B[m      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                  (B[m[39;49m[K
+(B[m     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                      (B[m[39;49m[K
+(B[m     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u8:0-ext4-rsv-conversion                 (B[m[39;49m[K
+(B[m     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_pe                                  (B[m[39;49m[K
+(B[m     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread                                (B[m[39;49m[K
+(B[m     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread                           (B[m[39;49m[K
+(B[m     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread                          (B[m[39;49m[K
+(B[m     16 root      20   0       0      0      0 S   0.0   0.0   0:00.25 ksoftirqd/0                                      (B[m[39;49m[K
+(B[m     17 root      20   0       0      0      0 I   0.0   0.0   0:02.00 rcu_preempt                                      (B[m[39;49m[K
+(B[m     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.11 migration/0                                      (B[m[39;49m[K
+(B[m     19 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                    (B[m[39;49m[K
+(B[m     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                          (B[m[39;49m[K
+(B[m     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1                                          (B[m[39;49m[K
+(B[m     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1                                    (B[m[39;49m[K
+(B[m     23 root      rt   0       0      0      0 S   0.0   0.0   0:01.02 migration/1                                      (B[m[39;49m[K
+(B[m     24 root      20   0       0      0      0 S   0.0   0.0   0:00.81 ksoftirqd/1                                      (B[m[39;49m[K
+(B[m     27 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/2                                          (B[m[39;49m[K
+(B[m     28 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/2                                    (B[m[39;49m[K
+(B[m     29 root      rt   0       0      0      0 S   0.0   0.0   0:01.01 migration/2                                      (B[m[39;49m[K
+(B[m     30 root      20   0       0      0      0 S   0.0   0.0   0:00.16 ksoftirqd/2                                      (B[m[39;49m[K
+(B[m     32 root       0 -20       0      0      0 I   0.0   0.0   0:00.37 kworker/2:0H-kblockd                             (B[m[39;49m[K[H(B[mtop - 12:56:58 up  3:18,  2 users,  load average: 0.07, 0.10, 0.06(B[m[39;49m(B[m[39;49m[K
+Tasks:(B[m[39;49m[1m 164 (B[m[39;49mtotal,(B[m[39;49m[1m   1 (B[m[39;49mrunning,(B[m[39;49m[1m 163 (B[m[39;49msleeping,(B[m[39;49m[1m   0 (B[m[39;49mstopped,(B[m[39;49m[1m   0 (B[m[39;49mzombie(B[m[39;49m(B[m[39;49m[K
+%Cpu(s):(B[m[39;49m[1m  0.1 (B[m[39;49mus,(B[m[39;49m[1m  0.1 (B[m[39;49msy,(B[m[39;49m[1m  0.0 (B[m[39;49mni,(B[m[39;49m[1m 99.7 (B[m[39;49mid,(B[m[39;49m[1m  0.0 (B[m[39;49mwa,(B[m[39;49m[1m  0.0 (B[m[39;49mhi,(B[m[39;49m[1m  0.1 (B[m[39;49msi,(B[m[39;49m[1m  0.0 (B[m[39;49mst(B[m[39;49m(B[m (B[m[39;49m(B[m[39;49m[K
+
+
+[K
+
+(B[m   1973 user      20   0   15124   6960   4992 S   0.5   0.1   0:06.13 sshd                                             (B[m[39;49m[K
+(B[m    181 root      20   0       0      0      0 I   0.3   0.0   0:03.53 kworker/3:2-events                               (B[m[39;49m[K
+(B[m   1115 root      20   0 1233840  11176   7040 S   0.3   0.1   1:15.12 containerd-shim                                  (B[m[39;49m[K
+(B[m  32912 root      20   0       0      0      0 I   0.3   0.0   0:00.05 kworker/u9:3-flush-8:0                           (B[m[39;49m[K
+(B[m      1 root      20   0   22288  12992   9280 S   0.0   0.1   0:01.31 systemd                                          (B[m[39;49m[K
+(B[m      2 root      20   0       0      0      0 S   0.0   0.0   0:00.04 kthreadd                                         (B[m[39;49m[K
+(B[m      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                           (B[m[39;49m[K
+(B[m      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_g                                  (B[m[39;49m[K
+(B[m      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_p                                  (B[m[39;49m[K
+(B[m      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_                                  (B[m[39;49m[K
+(B[m      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                  (B[m[39;49m[K
+(B[m     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                      (B[m[39;49m[K
+(B[m     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u8:0-ext4-rsv-conversion                 (B[m[39;49m[K
+(B[m     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_pe                                  (B[m[39;49m[K
+(B[m     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread                                (B[m[39;49m[K
+(B[m     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread                           (B[m[39;49m[K
+(B[m     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread                          (B[m[39;49m[K
+(B[m     16 root      20   0       0      0      0 S   0.0   0.0   0:00.25 ksoftirqd/0                                      (B[m[39;49m[K
+(B[m     17 root      20   0       0      0      0 I   0.0   0.0   0:02.00 rcu_preempt                                      (B[m[39;49m[K
+(B[m     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.11 migration/0                                      (B[m[39;49m[K
+(B[m     19 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                    (B[m[39;49m[K
+(B[m     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                          (B[m[39;49m[K
+(B[m     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1                                          (B[m[39;49m[K
+(B[m     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1                                    (B[m[39;49m[K
+(B[m     23 root      rt   0       0      0      0 S   0.0   0.0   0:01.02 migration/1                                      (B[m[39;49m[K
+(B[m     24 root      20   0       0      0      0 S   0.0   0.0   0:00.81 ksoftirqd/1                                      (B[m[39;49m[K
+(B[m     27 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/2                                          (B[m[39;49m[K[H(B[mtop - 12:57:01 up  3:18,  2 users,  load average: 0.07, 0.10, 0.06(B[m[39;49m(B[m[39;49m[K
+Tasks:(B[m[39;49m[1m 164 (B[m[39;49mtotal,(B[m[39;49m[1m   2 (B[m[39;49mrunning,(B[m[39;49m[1m 162 (B[m[39;49msleeping,(B[m[39;49m[1m   0 (B[m[39;49mstopped,(B[m[39;49m[1m   0 (B[m[39;49mzombie(B[m[39;49m(B[m[39;49m[K
+%Cpu(s):(B[m[39;49m[1m  0.3 (B[m[39;49mus,(B[m[39;49m[1m  0.5 (B[m[39;49msy,(B[m[39;49m[1m  0.0 (B[m[39;49mni,(B[m[39;49m[1m 99.2 (B[m[39;49mid,(B[m[39;49m[1m  0.0 (B[m[39;49mwa,(B[m[39;49m[1m  0.0 (B[m[39;49mhi,(B[m[39;49m[1m  0.0 (B[m[39;49msi,(B[m[39;49m[1m  0.0 (B[m[39;49mst(B[m[39;49m(B[m (B[m[39;49m(B[m[39;49m[K
+MiB Mem :(B[m[39;49m[1m  10475.3 (B[m[39;49mtotal,(B[m[39;49m[1m   8765.3 (B[m[39;49mfree,(B[m[39;49m[1m    782.9 (B[m[39;49mused,(B[m[39;49m[1m   1238.0 (B[m[39;49mbuff/cache(B[m[39;49m(B[m (B[m[39;49m(B[m    (B[m[39;49m(B[m[39;49m[K
+MiB Swap:(B[m[39;49m[1m   2048.0 (B[m[39;49mtotal,(B[m[39;49m[1m   2048.0 (B[m[39;49mfree,(B[m[39;49m[1m      0.0 (B[m[39;49mused.(B[m[39;49m[1m   9692.4 (B[m[39;49mavail Mem (B[m[39;49m(B[m[39;49m[K
+[K
+
+(B[m    689 root      20   0 1942084  53084  33280 S   0.9   0.5   0:37.18 containerd                                       (B[m[39;49m[K
+(B[m    844 root      20   0 2720888  90560  59136 S   0.3   0.8   0:39.66 dockerd                                          (B[m[39;49m[K
+(B[m   1116 root      20   0 1233840  11632   7296 S   0.3   0.1   0:17.72 containerd-shim                                  (B[m[39;49m[K
+(B[m   1199 70        20   0  174524  25728  24064 S   0.3   0.2   0:01.81 postgres                                         (B[m[39;49m[K
+(B[m  31196 root      20   0       0      0      0 I   0.3   0.0   0:00.95 kworker/0:3-events                               (B[m[39;49m[K
+(B[m[1m  33920 user      20   0   13220   6656   4480 R   0.3   0.1   0:00.01 top                                              (B[m[39;49m[K
+(B[m      1 root      20   0   22288  12992   9280 S   0.0   0.1   0:01.31 systemd                                          (B[m[39;49m[K
+(B[m      2 root      20   0       0      0      0 S   0.0   0.0   0:00.04 kthreadd                                         (B[m[39;49m[K
+(B[m      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                           (B[m[39;49m[K
+(B[m      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_g                                  (B[m[39;49m[K
+(B[m      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_p                                  (B[m[39;49m[K
+(B[m      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_                                  (B[m[39;49m[K
+(B[m      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                  (B[m[39;49m[K
+(B[m     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                      (B[m[39;49m[K
+(B[m     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u8:0-ext4-rsv-conversion                 (B[m[39;49m[K
+(B[m     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_pe                                  (B[m[39;49m[K
+(B[m     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread                                (B[m[39;49m[K
+(B[m     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread                           (B[m[39;49m[K
+(B[m     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread                          (B[m[39;49m[K
+(B[m     16 root      20   0       0      0      0 S   0.0   0.0   0:00.25 ksoftirqd/0                                      (B[m[39;49m[K
+(B[m     17 root      20   0       0      0      0 I   0.0   0.0   0:02.00 rcu_preempt                                      (B[m[39;49m[K
+(B[m     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.11 migration/0                                      (B[m[39;49m[K
+(B[m     19 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                    (B[m[39;49m[K
+(B[m     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                          (B[m[39;49m[K
+(B[m     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1                                          (B[m[39;49m[K
+(B[m     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1                                    (B[m[39;49m[K
+(B[m     23 root      rt   0       0      0      0 S   0.0   0.0   0:01.02 migration/1                                      (B[m[39;49m[K[H(B[mtop - 12:57:04 up  3:18,  2 users,  load average: 0.07, 0.10, 0.06(B[m[39;49m(B[m[39;49m[K
+Tasks:(B[m[39;49m[1m 164 (B[m[39;49mtotal,(B[m[39;49m[1m   1 (B[m[39;49mrunning,(B[m[39;49m[1m 163 (B[m[39;49msleeping,(B[m[39;49m[1m   0 (B[m[39;49mstopped,(B[m[39;49m[1m   0 (B[m[39;49mzombie(B[m[39;49m(B[m[39;49m[K
+%Cpu(s):(B[m[39;49m[1m  0.0 (B[m[39;49mus,(B[m[39;49m[1m  0.1 (B[m[39;49msy,(B[m[39;49m[1m  0.0 (B[m[39;49mni,(B[m[39;49m[1m 99.8 (B[m[39;49mid,(B[m[39;49m[1m  0.1 (B[m[39;49mwa,(B[m[39;49m[1m  0.0 (B[m[39;49mhi,(B[m[39;49m[1m  0.1 (B[m[39;49msi,(B[m[39;49m[1m  0.0 (B[m[39;49mst(B[m[39;49m(B[m (B[m[39;49m(B[m[39;49m[K
+
+
+[K
+
+(B[m   1177 root      20   0 1275928  42240  32128 S   0.3   0.4   0:07.03 registry                                         (B[m[39;49m[K
+(B[m  31196 root      20   0       0      0      0 I   0.3   0.0   0:00.96 kworker/0:3-events                               (B[m[39;49m[K
+(B[m      1 root      20   0   22288  12992   9280 S   0.0   0.1   0:01.31 systemd                                          (B[m[39;49m[K
+(B[m      2 root      20   0       0      0      0 S   0.0   0.0   0:00.04 kthreadd                                         (B[m[39;49m[K
+(B[m      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                           (B[m[39;49m[K
+(B[m      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_g                                  (B[m[39;49m[K
+(B[m      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_p                                  (B[m[39;49m[K
+(B[m      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_                                  (B[m[39;49m[K
+(B[m      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                  (B[m[39;49m[K
+(B[m     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                      (B[m[39;49m[K
+(B[m     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u8:0-ext4-rsv-conversion                 (B[m[39;49m[K
+(B[m     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_pe                                  (B[m[39;49m[K
+(B[m     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread                                (B[m[39;49m[K
+(B[m     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread                           (B[m[39;49m[K
+(B[m     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread                          (B[m[39;49m[K
+(B[m     16 root      20   0       0      0      0 S   0.0   0.0   0:00.25 ksoftirqd/0                                      (B[m[39;49m[K
+(B[m     17 root      20   0       0      0      0 I   0.0   0.0   0:02.00 rcu_preempt                                      (B[m[39;49m[K
+(B[m     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.11 migration/0                                      (B[m[39;49m[K
+(B[m     19 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                    (B[m[39;49m[K
+(B[m     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                          (B[m[39;49m[K
+(B[m     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1                                          (B[m[39;49m[K
+(B[m     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1                                    (B[m[39;49m[K
+(B[m     23 root      rt   0       0      0      0 S   0.0   0.0   0:01.02 migration/1                                      (B[m[39;49m[K
+(B[m     24 root      20   0       0      0      0 S   0.0   0.0   0:00.81 ksoftirqd/1                                      (B[m[39;49m[K
+(B[m     27 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/2                                          (B[m[39;49m[K
+(B[m     28 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/2                                    (B[m[39;49m[K
+(B[m     29 root      rt   0       0      0      0 S   0.0   0.0   0:01.01 migration/2                                      (B[m[39;49m[K[H(B[mtop - 12:57:07 up  3:18,  2 users,  load average: 0.06, 0.10, 0.06(B[m[39;49m(B[m[39;49m[K
+
+%Cpu(s):(B[m[39;49m[1m  0.4 (B[m[39;49mus,(B[m[39;49m[1m  0.4 (B[m[39;49msy,(B[m[39;49m[1m  0.0 (B[m[39;49mni,(B[m[39;49m[1m 99.2 (B[m[39;49mid,(B[m[39;49m[1m  0.0 (B[m[39;49mwa,(B[m[39;49m[1m  0.0 (B[m[39;49mhi,(B[m[39;49m[1m  0.0 (B[m[39;49msi,(B[m[39;49m[1m  0.0 (B[m[39;49mst(B[m[39;49m(B[m (B[m[39;49m(B[m[39;49m[K
+MiB Mem :(B[m[39;49m[1m  10475.3 (B[m[39;49mtotal,(B[m[39;49m[1m   8765.1 (B[m[39;49mfree,(B[m[39;49m[1m    783.1 (B[m[39;49mused,(B[m[39;49m[1m   1238.0 (B[m[39;49mbuff/cache(B[m[39;49m(B[m (B[m[39;49m(B[m    (B[m[39;49m(B[m[39;49m[K
+MiB Swap:(B[m[39;49m[1m   2048.0 (B[m[39;49mtotal,(B[m[39;49m[1m   2048.0 (B[m[39;49mfree,(B[m[39;49m[1m      0.0 (B[m[39;49mused.(B[m[39;49m[1m   9692.2 (B[m[39;49mavail Mem (B[m[39;49m(B[m[39;49m[K
+[K
+
+(B[m    844 root      20   0 2720888  90560  59136 S   1.0   0.8   0:39.69 dockerd                                          (B[m[39;49m[K
+(B[m   1191 dhcpcd    20   0  381880 177368  32000 S   0.7   1.7   1:51.28 python3                                          (B[m[39;49m[K
+(B[m    689 root      20   0 1942084  53084  33280 S   0.3   0.5   0:37.19 containerd                                       (B[m[39;49m[K
+(B[m  31196 root      20   0       0      0      0 I   0.3   0.0   0:00.97 kworker/0:3-events                               (B[m[39;49m[K
+(B[m  33346 70        20   0  179484  29440  23808 S   0.3   0.3   0:00.12 postgres                                         (B[m[39;49m[K
+(B[m      1 root      20   0   22288  12992   9280 S   0.0   0.1   0:01.31 systemd                                          (B[m[39;49m[K
+(B[m      2 root      20   0       0      0      0 S   0.0   0.0   0:00.04 kthreadd                                         (B[m[39;49m[K
+(B[m      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                           (B[m[39;49m[K
+(B[m      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_g                                  (B[m[39;49m[K
+(B[m      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_p                                  (B[m[39;49m[K
+(B[m      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_                                  (B[m[39;49m[K
+(B[m      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                  (B[m[39;49m[K
+(B[m     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                      (B[m[39;49m[K
+(B[m     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u8:0-ext4-rsv-conversion                 (B[m[39;49m[K
+(B[m     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_pe                                  (B[m[39;49m[K
+(B[m     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread                                (B[m[39;49m[K
+(B[m     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread                           (B[m[39;49m[K
+(B[m     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread                          (B[m[39;49m[K
+(B[m     16 root      20   0       0      0      0 S   0.0   0.0   0:00.25 ksoftirqd/0                                      (B[m[39;49m[K
+(B[m     17 root      20   0       0      0      0 I   0.0   0.0   0:02.00 rcu_preempt                                      (B[m[39;49m[K
+(B[m     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.11 migration/0                                      (B[m[39;49m[K
+(B[m     19 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                    (B[m[39;49m[K
+(B[m     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                          (B[m[39;49m[K
+(B[m     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1                                          (B[m[39;49m[K
+(B[m     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1                                    (B[m[39;49m[K
+(B[m     23 root      rt   0       0      0      0 S   0.0   0.0   0:01.02 migration/1                                      (B[m[39;49m[K
+(B[m     24 root      20   0       0      0      0 S   0.0   0.0   0:00.81 ksoftirqd/1                                      (B[m[39;49m[K[H(B[mtop - 12:57:10 up  3:18,  2 users,  load average: 0.06, 0.10, 0.06(B[m[39;49m(B[m[39;49m[K
+Tasks:(B[m[39;49m[1m 164 (B[m[39;49mtotal,(B[m[39;49m[1m   2 (B[m[39;49mrunning,(B[m[39;49m[1m 162 (B[m[39;49msleeping,(B[m[39;49m[1m   0 (B[m[39;49mstopped,(B[m[39;49m[1m   0 (B[m[39;49mzombie(B[m[39;49m(B[m[39;49m[K
+%Cpu(s):(B[m[39;49m[1m  0.0 (B[m[39;49mus,(B[m[39;49m[1m  0.1 (B[m[39;49msy,(B[m[39;49m[1m  0.0 (B[m[39;49mni,(B[m[39;49m[1m 99.8 (B[m[39;49mid,(B[m[39;49m[1m  0.0 (B[m[39;49mwa,(B[m[39;49m[1m  0.0 (B[m[39;49mhi,(B[m[39;49m[1m  0.1 (B[m[39;49msi,(B[m[39;49m[1m  0.0 (B[m[39;49mst(B[m[39;49m(B[m (B[m[39;49m(B[m[39;49m[K
+
+
+[K
+
+(B[m    689 root      20   0 1942084  53084  33280 S   0.3   0.5   0:37.20 containerd                                       (B[m[39;49m[K
+(B[m  25365 user      20   0    5704   2176   2048 S   0.3   0.0   0:00.04 script                                           (B[m[39;49m[K
+(B[m  31196 root      20   0       0      0      0 I   0.3   0.0   0:00.98 kworker/0:3-events                               (B[m[39;49m[K
+(B[m      1 root      20   0   22288  12992   9280 S   0.0   0.1   0:01.31 systemd                                          (B[m[39;49m[K
+(B[m      2 root      20   0       0      0      0 S   0.0   0.0   0:00.04 kthreadd                                         (B[m[39;49m[K
+(B[m      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_workqueue_release                           (B[m[39;49m[K
+(B[m      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_g                                  (B[m[39;49m[K
+(B[m      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-rcu_p                                  (B[m[39;49m[K
+(B[m      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-slub_                                  (B[m[39;49m[K
+(B[m      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-netns                                  (B[m[39;49m[K
+(B[m     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                      (B[m[39;49m[K
+(B[m     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 kworker/u8:0-ext4-rsv-conversion                 (B[m[39;49m[K
+(B[m     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R-mm_pe                                  (B[m[39;49m[K
+(B[m     13 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_kthread                                (B[m[39;49m[K
+(B[m     14 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_rude_kthread                           (B[m[39;49m[K
+(B[m     15 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tasks_trace_kthread                          (B[m[39;49m[K
+(B[m     16 root      20   0       0      0      0 S   0.0   0.0   0:00.25 ksoftirqd/0                                      (B[m[39;49m[K
+(B[m     17 root      20   0       0      0      0 I   0.0   0.0   0:02.00 rcu_preempt                                      (B[m[39;49m[K
+(B[m     18 root      rt   0       0      0      0 S   0.0   0.0   0:00.11 migration/0                                      (B[m[39;49m[K
+(B[m     19 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/0                                    (B[m[39;49m[K
+(B[m     20 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0                                          (B[m[39;49m[K
+(B[m     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1                                          (B[m[39;49m[K
+(B[m     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/1                                    (B[m[39;49m[K
+(B[m     23 root      rt   0       0      0      0 S   0.0   0.0   0:01.02 migration/1                                      (B[m[39;49m[K
+(B[m     24 root      20   0       0      0      0 S   0.0   0.0   0:00.81 ksoftirqd/1                                      (B[m[39;49m[K
+(B[m     27 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/2                                          (B[m[39;49m[K
+(B[m     28 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_inject/2                                    (B[m[39;49m[K[?1l>[35;1H
+[?12l[?25h[K[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudi[Ko [7mdocker stats --no-stream[27mdocker stats --no-stream
+[?2004lCONTAINER ID   NAME                            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+38176af8c31b   registry                        0.00%     48.73MiB / 10.23GiB   0.47%     1.81kB / 126B     39.9MB / 0B       7
+e92f1a834486   odoo-dev-PPF-UF1884-copia       0.06%     250.3MiB / 10.23GiB   2.39%     52.5MB / 16.2MB   183MB / 332kB     7
+73a5ed96de79   postgres-dev-PPF-UF1884-copia   0.50%     91.86MiB / 10.23GiB   0.88%     13.8MB / 20MB     67.4MB / 14.2MB   11
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo [7mdocker top <contenedor_odoo>[27mdocker top <contenedor_odoo>
+[?2004lbash: syntax error near unexpected token `newline'
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ sudo [7mdocker top <contenedor_postgres>[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdocker top <contenedor_postgres>
+[?2004lbash: syntax error near unexpected token `newline'
+[?2004h]0;user@ubuntuserver2404: ~[01;32muser@ubuntuserver2404[00m:[01;34m~[00m$ exit
+[?2004lexit
+
+Script done on 2026-01-27 13:00:52+00:00 [COMMAND_EXIT_CODE="2"]
